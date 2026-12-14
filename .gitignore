@@ -2,3 +2,8 @@
 *.mp4
 *.cache
 *__pycache__
+*dataset
+*runs
+*.DS_Store
+*.pt
+*.pdf
