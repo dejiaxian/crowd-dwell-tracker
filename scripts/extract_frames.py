@@ -26,6 +26,24 @@ def evenly_spaced_indices(total_frames: int, requested_count: int) -> list[int]:
     return [round(index * (total_frames - 1) / (count - 1)) for index in range(count)]
 
 
+def find_last_visible_frame_index(
+    cap: cv2.VideoCapture,
+    total_frames: int,
+    brightness_threshold: float = 2.0,
+) -> int:
+    """Find the last frame whose average BGR brightness exceeds the threshold."""
+    for frame_index in range(total_frames - 1, -1, -1):
+        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
+        ret, frame = cap.read()
+        if not ret:
+            continue
+
+        if cv2.mean(frame)[0] > brightness_threshold:
+            return frame_index
+
+    return total_frames - 1
+
+
 def extract_frames(video_path: Path, output_dir: Path, frame_count: int) -> list[dict[str, object]]:
     if not video_path.is_file():
         raise FileNotFoundError(f"Video not found: {video_path}")
@@ -45,13 +63,23 @@ def extract_frames(video_path: Path, output_dir: Path, frame_count: int) -> list
         raise ValueError("Frame count must be greater than zero")
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    selected_indices = evenly_spaced_indices(total_frames, frame_count)
+
+    # Remove JPGs left by a previous extraction with a larger --count value.
+    for stale_image in output_dir.glob("frame_*.jpg"):
+        stale_image.unlink()
+
+    last_visible_index = find_last_visible_frame_index(cap, total_frames)
+    usable_frame_count = last_visible_index + 1
+    selected_indices = evenly_spaced_indices(usable_frame_count, frame_count)
     selected_set = set(selected_indices)
 
     manifest: list[dict[str, object]] = []
     sample_number = 1
 
-    for frame_index in range(total_frames):
+    # Reset after the backward brightness scan, then decode sequentially.
+    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+
+    for frame_index in range(usable_frame_count):
         ret, frame = cap.read()
         if not ret:
             break
@@ -99,7 +127,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Extract evenly spaced frames from a video.")
     parser.add_argument("--video", type=Path, default=DEFAULT_VIDEO, help="Path to the source video")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output directory")
-    parser.add_argument("--count", type=int, default=300, help="Number of frames to extract")
+    parser.add_argument("--count", type=int, default=200, help="Number of frames to extract")
     args = parser.parse_args()
 
     extract_frames(args.video.resolve(), args.output.resolve(), args.count)
