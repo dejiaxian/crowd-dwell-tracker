@@ -5,7 +5,6 @@
 *dataset
 *runs
 *.DS_Store
-*.pt
 *.pdf
 *instructions
 *.jpg
