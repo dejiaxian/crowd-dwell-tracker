@@ -9,3 +9,7 @@ test: images/test
 # Class ID: class name
 names:
   0: person
+
+# Original data source: https://universe.roboflow.com/leo-ueno/people-detection-o4rdr
+# 5 classes from the original dataset ("Pedestrian", "Pedestrians", "Person", "Persons", 
+# and "People") are combined into one class "person"
