@@ -1,1 +1,7 @@
-person_detection.ipynb filter=lfs diff=lfs merge=lfs -text
+# Auto-track heavy files, such as ML weights, videos, notebooks, output folders etc.
+output/** filter=lfs diff=lfs merge=lfs -text
+tide_annotated_output/** filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.avi filter=lfs diff=lfs merge=lfs -text
+*.ipynb filter=lfs diff=lfs merge=lfs -text
