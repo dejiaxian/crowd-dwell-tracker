@@ -5,9 +5,9 @@
 *.DS_Store
 *dataset
 *runs
-*.mp4
-*.pdf
 *instructions
+*.pdf
+*.mp4
 *.jpg
 *.jpeg
 *.png
