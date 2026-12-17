@@ -1,0 +1,11 @@
+# Root folder for your dataset
+path: /Users/dejiaxian/Desktop/crowd-dwell-tracker/dataset
+
+# Image folders, relative to path
+train: images/train
+val: images/val
+test: images/test
+
+# Class ID: class name
+names:
+  0: person
