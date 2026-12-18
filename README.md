@@ -138,10 +138,11 @@ On Windows, activate the environment with:
 .venv\Scripts\activate
 ```
 
-Jupyter support is not included in `requirements.txt`. Install it separately if needed:
+Install Jupyter support separately if needed:
 
-```bash
+```powershell
 pip install jupyter
+pip install ipykernel
 ```
 
 ## Usage
@@ -158,35 +159,6 @@ Training reads `dataset/data.yaml` and writes training outputs to `runs/detect/t
 
 Before training on another machine, update the absolute `path` in `dataset/data.yaml` or change it to the local dataset directory.
 
-### Filter an external source dataset
-
-```bash
-python scripts/preprocessing.py \
-  --source "/path/to/People Detection.v2i.yolo26" \
-  --output "/path/to/People Detection.v2i.yolo26_filtered"
-```
-
-The Windows paths in this script are defaults; both `--source` and `--output` can be supplied explicitly.
-
-### Create a reproducible 70/20/10 split
-
-```bash
-python scripts/split.py \
-  --source "/path/to/filtered-dataset" \
-  --output "/path/to/resplit-dataset" \
-  --seed 42
-```
-
-### Extract sample frames
-
-```bash
-python scripts/extract_frames.py \
-  --video instructions/12876-242487530.mp4 \
-  --output output/extracted_frames \
-  --count 200
-```
-
-The frame extraction script removes dark trailing frames, selects evenly spaced visible samples, and writes `frame_manifest.csv`.
 
 ### Run the analysis notebooks
 
